@@ -1,0 +1,134 @@
+/* =============================================
+   Investor Miracle - Crypto Portfolio
+   Custom CSS Enhancements (Dark Cyber-Neon Web3 Vibe)
+   Matches all pages: index, about, trending, how-to-buy, etc.
+   ============================================= */
+
+:root {
+  --neon-purple: #a855f7;
+  --neon-cyan: #22d3ee;
+  --neon-yellow: #eab308;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(168, 85, 247, 0.2);
+  --text-muted: #9ca3af;
+}
+
+/* Base Body & Typography */
+body {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+/* Neon Text Effect */
+.neon-text {
+  text-shadow: 
+    0 0 10px var(--neon-purple),
+    0 0 20px var(--neon-purple),
+    0 0 30px var(--neon-cyan);
+}
+
+/* Glassmorphism Card */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+}
+
+/* Hover Effects for Cards */
+.coin-card,
+.platform-card,
+.step-card {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coin-card:hover,
+.platform-card:hover,
+.step-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.45);
+}
+
+/* Avatar Glow */
+.avatar-glow {
+  box-shadow: 
+    0 0 40px rgba(168, 85, 247, 0.7),
+    0 0 80px rgba(34, 211, 238, 0.4);
+}
+
+/* Vibe Meter Animation */
+.vibe-meter {
+  background: linear-gradient(90deg, #a855f7, #22d3ee, #eab308);
+  animation: vibe-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes vibe-pulse {
+  from { opacity: 0.75; filter: brightness(1); }
+  to   { opacity: 1; filter: brightness(1.15); }
+}
+
+/* Navbar Enhancement */
+nav.glass {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Button & Link Enhancements */
+a {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+a:hover {
+  color: var(--neon-cyan);
+}
+
+/* Table Styling for Comparison */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th, td {
+  padding: 1.25rem 1.5rem;
+}
+
+/* Floating Animation for Hero Elements */
+.coin-float {
+  animation: float-animation 7s ease-in-out infinite;
+}
+
+@keyframes float-animation {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-25px); }
+}
+
+/* Responsive Improvements */
+@media (max-width: 768px) {
+  .neon-text {
+    font-size: 2.5rem;
+    text-shadow: 0 0 8px var(--neon-purple), 0 0 16px var(--neon-cyan);
+  }
+  
+  .glass {
+    border-radius: 1.25rem;
+  }
+}
+
+/* Utility: Subtle Grid Background (optional) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.6;
+}

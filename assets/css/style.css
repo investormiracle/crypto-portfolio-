@@ -104,15 +104,33 @@ th, td {
   50% { transform: translateY(-25px); }
 }
 
-/* Responsive Improvements */
+/* Safe areas (notched phones) */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0));
+}
+
+/* Touch targets & mobile readability */
 @media (max-width: 768px) {
   .neon-text {
     font-size: 2.5rem;
     text-shadow: 0 0 8px var(--neon-purple), 0 0 16px var(--neon-cyan);
   }
-  
+
   .glass {
     border-radius: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  h1.text-6xl {
+    font-size: 2.25rem;
+    line-height: 1.1;
   }
 }
 

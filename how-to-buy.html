@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
   <title>How to Buy Crypto - Investor Miracle</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
   <style>
     body {
       background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
@@ -28,18 +30,18 @@
     }
   </style>
 </head>
-<body class="text-white min-h-screen">
+<body class="text-white min-h-screen pb-safe">
   <!-- Navbar -->
-  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-purple-500/30">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center text-xl font-bold">IM</div>
-        <div>
-          <span class="text-2xl font-bold tracking-tighter neon-text">Investor Miracle</span>
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-purple-500/30 safe-top">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center text-xl font-bold">IM</div>
+        <div class="min-w-0">
+          <span class="text-xl sm:text-2xl font-bold tracking-tighter neon-text block truncate">Investor Miracle</span>
           <span class="text-xs text-cyan-400 block -mt-1">@InvestorMira</span>
         </div>
-      </div>
-      <div class="hidden md:flex items-center gap-8 text-sm">
+      </a>
+      <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm">
         <a href="index.html" class="hover:text-purple-400 transition-colors">Home</a>
         <a href="trending-coins.html" class="hover:text-purple-400 transition-colors">Trending Coins</a>
         <a href="how-to-buy.html" class="text-purple-400 font-semibold">How to Buy Crypto</a>
@@ -47,14 +49,32 @@
         <a href="about.html" class="hover:text-purple-400 transition-colors">About Me</a>
         <a href="privacy.html" class="hover:text-purple-400 transition-colors">Privacy</a>
       </div>
-      <a href="https://x.com/InvestorMira" target="_blank" 
-         class="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-5 py-2 rounded-full text-sm font-medium transition-all">
-        <i class="fab fa-x-twitter"></i> Say Gm on X
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="trending-coins.html#wallet-portfolio" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium glass border border-cyan-500/40 hover:bg-cyan-500/10 transition-colors">
+          <i class="fas fa-wallet" aria-hidden="true"></i> Wallet
+        </a>
+        <a href="https://x.com/InvestorMira" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-full text-sm font-medium transition-all">
+          <i class="fab fa-x-twitter"></i> Say Gm
+        </a>
+        <button type="button" id="navToggle" class="md:hidden p-2.5 rounded-xl glass border border-purple-500/30 text-white min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="navMobileMenu">
+          <i class="fas fa-bars text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div id="navMobileMenu" class="hidden md:hidden border-t border-purple-500/30 glass px-4 py-4 space-y-1">
+      <a href="index.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Home</a>
+      <a href="trending-coins.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Trending Coins</a>
+      <a href="how-to-buy.html" class="block py-3 px-2 rounded-xl bg-purple-500/20 text-purple-300 text-sm font-semibold">How to Buy Crypto</a>
+      <a href="where-to-buy.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Where to Buy</a>
+      <a href="about.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">About Me</a>
+      <a href="privacy.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Privacy</a>
+      <a href="trending-coins.html#wallet-portfolio" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm"><i class="fas fa-wallet mr-2"></i>Wallet portfolio</a>
+      <a href="https://x.com/InvestorMira" target="_blank" rel="noopener noreferrer" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Say Gm on X</a>
     </div>
   </nav>
 
-  <div class="pt-24 pb-16 max-w-5xl mx-auto px-6">
+  <div class="pt-24 sm:pt-28 pb-16 max-w-5xl mx-auto px-4 sm:px-6">
     <!-- Header -->
     <div class="text-center mb-16">
       <div class="inline-flex items-center gap-2 bg-purple-900/50 text-purple-300 text-sm px-6 py-2 rounded-full mb-4 border border-purple-500/30">
@@ -209,9 +229,6 @@
     </div>
   </footer>
 
-  <script>
-    // Simple Tailwind script (already included via CDN)
-    console.log("%cHow to Buy Crypto page loaded successfully 🚀", "color: #a855f7; font-weight: bold");
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
   <title>Trending Coins - Investor Miracle</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
   <style>
     body {
       background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
@@ -19,9 +21,7 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(168, 85, 247, 0.2);
     }
-    .coin-card {
-      transition: all 0.4s ease;
-    }
+    .coin-card { transition: all 0.4s ease; }
     .coin-card:hover {
       transform: translateY(-8px);
       box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
@@ -30,18 +30,18 @@
     .negative { color: #ef4444; }
   </style>
 </head>
-<body class="text-white min-h-screen">
+<body class="text-white min-h-screen pb-safe">
   <!-- Navbar -->
-  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-purple-500/30">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center text-xl font-bold">IM</div>
-        <div>
-          <span class="text-2xl font-bold tracking-tighter neon-text">Investor Miracle</span>
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-purple-500/30 safe-top">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center text-xl font-bold">IM</div>
+        <div class="min-w-0">
+          <span class="text-xl sm:text-2xl font-bold tracking-tighter neon-text block truncate">Investor Miracle</span>
           <span class="text-xs text-cyan-400 block -mt-1">@InvestorMira</span>
         </div>
-      </div>
-      <div class="hidden md:flex items-center gap-8 text-sm">
+      </a>
+      <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm">
         <a href="index.html" class="hover:text-purple-400 transition-colors">Home</a>
         <a href="trending-coins.html" class="text-purple-400 font-semibold">Trending Coins</a>
         <a href="how-to-buy.html" class="hover:text-purple-400 transition-colors">How to Buy Crypto</a>
@@ -49,230 +49,162 @@
         <a href="about.html" class="hover:text-purple-400 transition-colors">About Me</a>
         <a href="privacy.html" class="hover:text-purple-400 transition-colors">Privacy</a>
       </div>
-      <a href="https://x.com/InvestorMira" target="_blank" 
-         class="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-5 py-2 rounded-full text-sm font-medium transition-all">
-        <i class="fab fa-x-twitter"></i> Say Gm on X
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#wallet-portfolio" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium glass border border-cyan-500/40 hover:bg-cyan-500/10 transition-colors">
+          <i class="fas fa-wallet" aria-hidden="true"></i> Wallet
+        </a>
+        <a href="https://x.com/InvestorMira" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-full text-sm font-medium transition-all">
+          <i class="fab fa-x-twitter"></i> Say Gm
+        </a>
+        <button type="button" id="navToggle" class="md:hidden p-2.5 rounded-xl glass border border-purple-500/30 text-white min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="navMobileMenu">
+          <i class="fas fa-bars text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div id="navMobileMenu" class="hidden md:hidden border-t border-purple-500/30 glass px-4 py-4 space-y-1">
+      <a href="index.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Home</a>
+      <a href="trending-coins.html" class="block py-3 px-2 rounded-xl bg-purple-500/20 text-purple-300 text-sm font-semibold">Trending Coins</a>
+      <a href="how-to-buy.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">How to Buy Crypto</a>
+      <a href="where-to-buy.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Where to Buy</a>
+      <a href="about.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">About Me</a>
+      <a href="privacy.html" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Privacy</a>
+      <a href="#wallet-portfolio" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm"><i class="fas fa-wallet mr-2"></i>Wallet portfolio</a>
+      <a href="https://x.com/InvestorMira" target="_blank" rel="noopener noreferrer" class="block py-3 px-2 rounded-xl hover:bg-white/5 text-sm">Say Gm on X</a>
     </div>
   </nav>
 
-  <div class="pt-24 pb-16 max-w-7xl mx-auto px-6">
+  <div class="pt-24 sm:pt-28 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-      <div>
-        <div class="inline-flex items-center gap-2 bg-emerald-900/50 text-emerald-300 text-sm px-6 py-2 rounded-full mb-4 border border-emerald-500/30">
-          <i class="fas fa-fire"></i> LIVE MARKET DATA • 2026
+    <div class="flex flex-col gap-6 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-emerald-900/50 text-emerald-300 text-xs sm:text-sm px-4 sm:px-6 py-2 rounded-full mb-4 border border-emerald-500/30">
+            <i class="fas fa-fire"></i> LIVE • CoinGecko
+          </div>
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter neon-text">
+            Trending Coins
+          </h1>
+          <p class="text-lg sm:text-xl text-gray-300 mt-3 max-w-2xl">What’s moving on CoinGecko right now — tap refresh for the latest prices.</p>
         </div>
-        <h1 class="text-5xl md:text-6xl font-bold tracking-tighter neon-text">
-          Trending Coins
-        </h1>
-        <p class="text-xl text-gray-300 mt-3">Alpha opportunities I'm watching right now</p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 items-stretch sm:items-center">
+          <button type="button" id="btnRefreshPrices"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 text-sm font-semibold transition-all min-h-[44px] shadow-lg shadow-purple-900/40">
+            <i class="fas fa-rotate" aria-hidden="true"></i> Refresh prices
+          </button>
+          <div class="glass px-4 py-3 rounded-2xl text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+            <span class="text-gray-400">Updated</span>
+            <span id="lastUpdated" class="text-cyan-300 font-mono">—</span>
+          </div>
+          <span id="trendingStatus" class="text-xs text-gray-500 self-center"></span>
+        </div>
       </div>
-      
-      <div class="mt-6 md:mt-0 flex gap-3">
-        <div class="glass px-5 py-2 rounded-2xl text-sm flex items-center gap-2">
-          <span class="text-emerald-400">●</span> Market is Bullish
+
+      <p id="trendingError" class="hidden text-center text-red-400 text-sm glass rounded-2xl px-4 py-3 border border-red-500/30" role="alert"></p>
+    </div>
+
+    <!-- Wallet portfolio -->
+    <section id="wallet-portfolio" class="glass rounded-3xl p-5 sm:p-8 mb-10 border border-cyan-500/25 scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold neon-text flex items-center gap-2">
+            <i class="fas fa-wallet text-cyan-400"></i> Wallet portfolio
+          </h2>
+          <p class="text-gray-400 text-sm mt-2 max-w-xl">
+            Connect an EVM wallet (e.g. MetaMask) to see your native balance on the current network. ERC-20 tokens are not listed here — use a portfolio app for full token breakdowns.
+          </p>
         </div>
-        <input type="text" id="searchInput" 
-               placeholder="Search coins..." 
-               class="glass px-5 py-2 rounded-2xl text-sm focus:outline-none focus:border-purple-400 w-64">
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" id="btnConnectWallet"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-sm font-semibold min-h-[44px] transition-colors">
+            <i class="fas fa-plug" aria-hidden="true"></i> Connect wallet
+          </button>
+          <button type="button" id="btnRefreshWallet" class="hidden inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl glass border border-white/20 text-sm min-h-[44px] hover:bg-white/5">
+            <i class="fas fa-rotate" aria-hidden="true"></i> Balance
+          </button>
+        </div>
+      </div>
+
+      <div id="walletPlaceholder" class="text-gray-400 text-sm py-4 border-t border-white/10">
+        No wallet connected. Use “Connect wallet” to view your address and balance.
+      </div>
+      <div id="walletDetails" class="hidden border-t border-white/10 pt-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="glass rounded-2xl p-4">
+            <div class="text-gray-400 text-xs uppercase tracking-wide">Address</div>
+            <div id="walletAddress" class="font-mono text-cyan-300 break-all mt-1"></div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-gray-400 text-xs uppercase tracking-wide">Network</div>
+            <div id="walletChain" class="mt-1 font-medium">—</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-gray-400 text-xs uppercase tracking-wide">Native balance</div>
+            <div id="walletBalance" class="mt-1 text-lg font-semibold">—</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-gray-400 text-xs uppercase tracking-wide">Est. value</div>
+            <div id="walletUsd" class="mt-1 text-lg font-semibold text-emerald-400">—</div>
+          </div>
+        </div>
+        <button type="button" id="btnDisconnectWallet" class="text-sm text-gray-400 hover:text-white underline underline-offset-4">
+          Disconnect
+        </button>
+      </div>
+    </section>
+
+    <!-- Market Stats Bar -->
+    <div class="glass rounded-3xl p-4 sm:p-6 mb-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+      <div class="min-w-0">
+        <div class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">Total market cap</div>
+        <div id="statTotalMcap" class="text-lg sm:text-2xl font-bold text-emerald-400 truncate">—</div>
+      </div>
+      <div class="min-w-0">
+        <div class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">24h volume</div>
+        <div id="statTotalVol" class="text-lg sm:text-2xl font-bold truncate">—</div>
+      </div>
+      <div class="min-w-0">
+        <div class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">BTC dominance</div>
+        <div id="statBtcDom" class="text-lg sm:text-2xl font-bold truncate">—</div>
+      </div>
+      <div class="min-w-0">
+        <div class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">My vibe level</div>
+        <div class="text-lg sm:text-2xl font-bold text-yellow-400">420 🔥</div>
       </div>
     </div>
 
-    <!-- Market Stats Bar -->
-    <div class="glass rounded-3xl p-6 mb-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-      <div>
-        <div class="text-xs text-gray-400">TOTAL MARKET CAP</div>
-        <div class="text-2xl font-bold text-emerald-400">$2.84T</div>
-      </div>
-      <div>
-        <div class="text-xs text-gray-400">24H VOLUME</div>
-        <div class="text-2xl font-bold">$98.4B</div>
-      </div>
-      <div>
-        <div class="text-xs text-gray-400">BTC DOMINANCE</div>
-        <div class="text-2xl font-bold">52.8%</div>
-      </div>
-      <div>
-        <div class="text-xs text-gray-400">MY VIBE LEVEL</div>
-        <div class="text-2xl font-bold text-yellow-400">420 🔥</div>
-      </div>
+    <!-- Search -->
+    <div class="mb-6">
+      <label for="searchInput" class="sr-only">Search coins</label>
+      <input type="search" id="searchInput" inputmode="search" autocomplete="off"
+        placeholder="Search coins… (press / to focus)"
+        class="glass w-full max-w-full sm:max-w-md px-4 py-3 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-purple-500 border border-transparent min-h-[44px]">
     </div>
 
     <!-- Coins Grid -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="coinsGrid">
-      <!-- Coin 1: Bitcoin -->
-      <div class="coin-card glass rounded-3xl p-8 border border-yellow-500/30">
-        <div class="flex items-center justify-between mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-yellow-500 rounded-2xl flex items-center justify-center text-3xl">₿</div>
-            <div>
-              <h3 class="font-bold text-2xl">Bitcoin</h3>
-              <p class="text-gray-400 text-sm">BTC</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <div class="text-2xl font-bold">$91,247</div>
-            <div class="positive text-sm font-medium">+3.24%</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <span class="text-gray-400">Market Cap</span><br>
-            <span class="font-medium">$1.81T</span>
-          </div>
-          <div>
-            <span class="text-gray-400">24h Vol</span><br>
-            <span class="font-medium">$42.8B</span>
-          </div>
-        </div>
-        <button onclick="addToWatchlist(this)" 
-                class="mt-8 w-full py-3 text-sm border border-yellow-500/50 hover:bg-yellow-500/10 rounded-2xl transition-colors">
-          Add to Watchlist
-        </button>
-      </div>
-
-      <!-- Coin 2: Ethereum -->
-      <div class="coin-card glass rounded-3xl p-8 border border-cyan-500/30">
-        <div class="flex items-center justify-between mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-cyan-500 rounded-2xl flex items-center justify-center text-3xl">⟠</div>
-            <div>
-              <h3 class="font-bold text-2xl">Ethereum</h3>
-              <p class="text-gray-400 text-sm">ETH</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <div class="text-2xl font-bold">$3,412</div>
-            <div class="positive text-sm font-medium">+5.67%</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <span class="text-gray-400">Market Cap</span><br>
-            <span class="font-medium">$410B</span>
-          </div>
-          <div>
-            <span class="text-gray-400">24h Vol</span><br>
-            <span class="font-medium">$28.1B</span>
-          </div>
-        </div>
-        <button onclick="addToWatchlist(this)" 
-                class="mt-8 w-full py-3 text-sm border border-cyan-500/50 hover:bg-cyan-500/10 rounded-2xl transition-colors">
-          Add to Watchlist
-        </button>
-      </div>
-
-      <!-- Coin 3: Solana -->
-      <div class="coin-card glass rounded-3xl p-8 border border-purple-500/30">
-        <div class="flex items-center justify-between mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-purple-500 rounded-2xl flex items-center justify-center text-3xl">◎</div>
-            <div>
-              <h3 class="font-bold text-2xl">Solana</h3>
-              <p class="text-gray-400 text-sm">SOL</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <div class="text-2xl font-bold">$218.45</div>
-            <div class="positive text-sm font-medium">+8.92%</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <span class="text-gray-400">Market Cap</span><br>
-            <span class="font-medium">$102B</span>
-          </div>
-          <div>
-            <span class="text-gray-400">24h Vol</span><br>
-            <span class="font-medium">$6.9B</span>
-          </div>
-        </div>
-        <button onclick="addToWatchlist(this)" 
-                class="mt-8 w-full py-3 text-sm border border-purple-500/50 hover:bg-purple-500/10 rounded-2xl transition-colors">
-          Add to Watchlist
-        </button>
-      </div>
-
-      <!-- More coins can be added similarly -->
-      <!-- Coin 4: Example (you can duplicate and edit) -->
-      <div class="coin-card glass rounded-3xl p-8 border border-pink-500/30">
-        <div class="flex items-center justify-between mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-pink-500 rounded-2xl flex items-center justify-center text-3xl">🐕</div>
-            <div>
-              <h3 class="font-bold text-2xl">Dogecoin</h3>
-              <p class="text-gray-400 text-sm">DOGE</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <div class="text-2xl font-bold">$0.412</div>
-            <div class="positive text-sm font-medium">+12.4%</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <span class="text-gray-400">Market Cap</span><br>
-            <span class="font-medium">$60B</span>
-          </div>
-          <div>
-            <span class="text-gray-400">24h Vol</span><br>
-            <span class="font-medium">$4.2B</span>
-          </div>
-        </div>
-        <button onclick="addToWatchlist(this)" 
-                class="mt-8 w-full py-3 text-sm border border-pink-500/50 hover:bg-pink-500/10 rounded-2xl transition-colors">
-          Add to Watchlist
-        </button>
-      </div>
-    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="coinsGrid" aria-live="polite"></div>
 
     <!-- Disclaimer -->
-    <div class="mt-16 text-center text-sm text-gray-500 max-w-2xl mx-auto">
-      <p class="mb-2">⚠️ Prices are illustrative and for demonstration purposes only.</p>
-      <p>This is not financial advice. Always do your own research (DYOR) before investing. 
-         Market data can change rapidly.</p>
+    <div class="mt-16 text-center text-xs sm:text-sm text-gray-500 max-w-2xl mx-auto px-2">
+      <p class="mb-2">Prices and market data are from <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">CoinGecko</a> for informational purposes only.</p>
+      <p>Not financial advice. Always DYOR. Wallet connection runs in your browser; we do not store your keys.</p>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="glass border-t border-purple-500/30 py-12">
-    <div class="max-w-7xl mx-auto px-6 text-center text-sm text-gray-400">
+  <footer class="glass border-t border-purple-500/30 py-10 sm:py-12 safe-bottom">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-gray-400">
       <p>© 2026 Investor Miracle (@InvestorMira) • Port Harcourt, Rivers State, Nigeria</p>
       <p class="mt-2">Built with Web3 energy • Not financial advice • DYOR</p>
-      <div class="flex justify-center gap-6 mt-6">
-        <a href="https://x.com/InvestorMira" target="_blank" class="hover:text-white transition-colors">X / Twitter</a>
-        <a href="index.html" class="hover:text-white transition-colors">Home</a>
-        <a href="about.html" class="hover:text-white transition-colors">About Me</a>
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6 mt-6">
+        <a href="https://x.com/InvestorMira" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors min-h-[44px] inline-flex items-center">X / Twitter</a>
+        <a href="index.html" class="hover:text-white transition-colors min-h-[44px] inline-flex items-center">Home</a>
+        <a href="about.html" class="hover:text-white transition-colors min-h-[44px] inline-flex items-center">About Me</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    // Simple search functionality
-    document.getElementById('searchInput').addEventListener('input', function(e) {
-      const term = e.target.value.toLowerCase();
-      const cards = document.querySelectorAll('.coin-card');
-      
-      cards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        card.style.display = text.includes(term) ? 'block' : 'none';
-      });
-    });
-
-    // Fake "Add to Watchlist" feedback
-    function addToWatchlist(btn) {
-      const originalText = btn.textContent;
-      btn.textContent = 'Added ✓';
-      btn.classList.add('bg-emerald-500/20', 'border-emerald-500');
-      
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.classList.remove('bg-emerald-500/20', 'border-emerald-500');
-      }, 2000);
-    }
-
-    console.log("%cTrending Coins page loaded successfully — Alpha hunting mode activated 🔥", "color: #a855f7; font-weight: bold");
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
